@@ -3,7 +3,7 @@ class Menu {
         this.canvas = canvas;
         this.ctx = ctx;
         this.selectedIndex = 0;
-        this.menuItems = ['PLAY', 'HELP', 'ABOUT'];
+        this.menuItems = ['PLAY', 'MULTIPLAYER', 'HELP', 'ABOUT'];
         this.currentScreen = 'main'; // main, help, about
     }
 
@@ -33,6 +33,8 @@ class Menu {
         switch (selected) {
             case 'PLAY':
                 return 'game';
+            case 'MULTIPLAYER':
+                return 'multiplayer';
             case 'HELP':
                 this.currentScreen = 'help';
                 break;

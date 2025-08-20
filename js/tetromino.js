@@ -118,3 +118,56 @@ class TetrominoBag {
         return this.bag.pop();
     }
 }
+
+/**
+ * SynchronizedTetrominoBag - Deterministic version of TetrominoBag for multiplayer synchronization
+ * Uses a seeded random number generator to ensure identical piece sequences across clients
+ */
+class SynchronizedTetrominoBag {
+    constructor(seed) {
+        this.bag = [];
+        this.seededRandom = new SeededRandom(seed);
+        this.originalSeed = seed;
+        this.refillBag();
+    }
+
+    /**
+     * Deterministic refill using seeded random number generator
+     */
+    refillBag() {
+        this.bag = [...Tetromino.TYPES];
+        // Fisher-Yates shuffle using seeded random
+        for (let i = this.bag.length - 1; i > 0; i--) {
+            const j = Math.floor(this.seededRandom.next() * (i + 1));
+            [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
+        }
+    }
+
+    /**
+     * Get the next piece from the bag, refilling if necessary
+     */
+    getNext() {
+        if (this.bag.length === 0) {
+            this.refillBag();
+        }
+        return this.bag.pop();
+    }
+
+    /**
+     * Reset the bag to initial state with the same or new seed
+     */
+    reset(newSeed) {
+        const seedToUse = newSeed !== undefined ? newSeed : this.originalSeed;
+        this.seededRandom.reset(seedToUse);
+        this.originalSeed = seedToUse;
+        this.bag = [];
+        this.refillBag();
+    }
+
+    /**
+     * Get the current seed being used
+     */
+    getSeed() {
+        return this.originalSeed;
+    }
+}

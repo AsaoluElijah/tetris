@@ -1,0 +1,31 @@
+{
+  "name": "multiplayer-tetris-server",
+  "version": "1.0.0",
+  "description": "WebSocket server for multiplayer Tetris game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js",
+    "prod": "NODE_ENV=production node server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "monitor": "node --inspect server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "keywords": [
+    "tetris",
+    "multiplayer",
+    "websocket",
+    "game-server"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

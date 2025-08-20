@@ -90,6 +90,9 @@ class TetrisGame {
     dropPiece() {
         if (!this.movePiece(0, 1)) {
             this.lockPiece();
+        } else {
+            // Add soft drop points (standard Tetris scoring)
+            this.score += 1;
         }
     }
 
@@ -317,5 +320,11 @@ class TetrisGame {
         this.gameOver = false;
         this.paused = false;
         this.spawnNewPiece();
+    }
+
+    // Base destroy method for cleanup (can be overridden by subclasses)
+    destroy() {
+        // Base game doesn't need special cleanup, but provides interface for subclasses
+        console.log('TetrisGame destroyed');
     }
 }

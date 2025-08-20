@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Auto Translation Generator",
+  "description": "Monitor changes to files containing user-facing text content (such as .json, .yaml, or other localization files) in the primary language. When changes are detected, automatically identify the new or modified text and generate translations for all configured target languages.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.json",
+      "*.yaml",
+      "*.yml",
+      "locales/**/*.json",
+      "i18n/**/*.json",
+      "lang/**/*.json",
+      "translations/**/*.json"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A localization file has been modified. Please analyze the changes to identify new or modified text content that needs translation. Generate translations for all configured target languages, ensuring translations maintain proper context and meaning while adhering to locale-specific conventions. Consider the file structure and format when generating the translations."
+  }
+}
